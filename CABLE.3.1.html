@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DOASHOW TV - INTEGRATED PLAYER</title>
+
+<style>
+    body {
+        margin: 0;
+        background: #020202;
+        color: #00ffcc;
+        font-family: 'Courier New', monospace;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+    }
+
+    header {
+        background: #000;
+        padding: 10px;
+        text-align: center;
+        font-size: 22px;
+        border-bottom: 2px solid #ff00ff;
+        box-shadow: 0 0 15px #ff00ff;
+    }
+
+    /* THE PLAYER STACK (ON TOP) */
+    .player-section {
+        height: 45vh;
+        background: #000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-bottom: 3px solid #00ffcc;
+        position: relative;
+    }
+
+    .video-placeholder {
+        width: 80%;
+        height: 90%;
+        border: 1px solid #333;
+        background: url('https://via.placeholder.com/800x450/000/00ffcc?text=STREAMING+FEED+ACTIVE') no-repeat center;
+        background-size: cover;
+        box-shadow: inset 0 0 50px #000, 0 0 20px rgba(0,255,204,0.2);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+    }
+
+    .player-controls {
+        background: rgba(0, 0, 0, 0.8);
+        padding: 10px;
+        display: flex;
+        gap: 15px;
+        border-top: 1px solid #00ffcc;
+    }
+
+    .btn {
+        color: #00ffcc;
+        border: 1px solid #00ffcc;
+        background: none;
+        cursor: pointer;
+        padding: 5px 10px;
+    }
+
+    .btn:hover { background: #00ffcc; color: #000; }
+
+    /* THE GUIDE SECTION (BELOW) */
+    .guide-section {
+        flex-grow: 1;
+        display: flex;
+        overflow: hidden;
+    }
+
+    .channels {
+        width: 25%;
+        border-right: 2px solid #00ffcc;
+        background: #050505;
+        overflow-y: auto;
+    }
+
+    .channel {
+        padding: 15px;
+        border-bottom: 1px solid #111;
+        cursor: pointer;
+    }
+
+    .channel:hover { background: #003333; }
+    .active-ch { border-left: 5px solid #ff00ff; background: #111; }
+
+    .schedule-panel {
+        width: 75%;
+        padding: 15px;
+        background: #000;
+    }
+
+    .marquee-container {
+        background: #111;
+        color: #ff00ff;
+        padding: 5px;
+        border-bottom: 1px solid #333;
+        font-size: 14px;
+    }
+
+    #time { float: right; color: #ff00ff; }
+</style>
+</head>
+<body>
+
+<header>
+    DOASHOW TV GUIDE & PLAYER
+</header>
+
+<div class="marquee-container">
+    <marquee scrollamount="5"> ALERT: 3Mbps AI-Detection ACTIVE -- NOW STREAMING: "THE NIGHT SHIFT" -- SERVER STATUS: OPTIMAL -- </marquee>
+</div>
+
+<div class="player-section">
+    <div class="video-placeholder">
+        <div class="player-controls">
+            <button class="btn">▶ PLAY</button>
+            <button class="btn">⏸ PAUSE</button>
+            <div style="flex-grow:1; border-bottom: 2px solid #333; margin-bottom: 10px;"></div>
+            <span>LIVE 00:42:18</span>
+        </div>
+    </div>
+</div>
+
+<div class="guide-section">
+    <div class="channels">
+        <div class="channel active-ch">01 Nostalgia TV</div>
+        <div class="channel">02 Movies Channel</div>
+        <div class="channel">03 YouTube</div>
+        <div class="channel">04 Live Tools</div>
+        <div class="channel">05 Media Library</div>
+        <div class="channel">06 Star Trek</div>
+        <div class="channel">07 The Matt Grosso Show</div>
+    </div>
+    
+    <div class="schedule-panel">
+        <h3 style="color: #ff00ff;">NOW PLAYING: RETRO CARTOONS</h3>
+        <p>Current: 9:00 PM - 10:30 PM</p>
+        <hr border="1" color="#004444">
+        <div style="font-size: 14px; opacity: 0.8;">
+            <p>10:30 PM - Mystery Theater(MT)</p>
+            <p>11:45 PM - Late Night Code & Coffee(code & Coffee)</p>
+            <p>01:00 AM - Ghost in the Machine (Sci-Fi)</p>
+            <p>01:00 AM - The Matt Grosso Show (TMGS) </p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <span id="time"></span>
+</footer>
+
+<script>
+    function updateClock() {
+        const now = new Date();
+        document.getElementById("time").innerText = now.toLocaleTimeString() + " | SESSION: ACTIVE";
+    }
+    setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
+
+
+/* player_logic.c */
+#include <stdio.h>
+
+title:,"?" ===== 1. "r0, c0", " : Layering Media over Guide"
+title:,"?" ===== 2. "r0, c1", " : Injecting Marquee Data"
+
+void initialize_overlay() {
+    printf("Detective Logic: Syncing video buffer to UI coordinate [0,0]\n");
+}
+
+int main() {
+    initialize_overlay();
+    return 0;
+}
+
+#!/bin/bash
+# DOASHOW_UI_REFRESH.sh
+echo "Updating Layout: Player (Top) | Guide (Bottom)"
+# Command to restart the media server with the new layout parameters
+./doashow_server --layout stacked --ai-detection on
